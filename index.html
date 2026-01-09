@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perpisahan Alisaa Dan Anisaa</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(135deg,#ffeaa7,#fab1a0);
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:40px;
+    animation:fade 2s;
+}
+
+h1{
+    animation:lompat 2s infinite;
+}
+
+img{
+    width:220px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    animation:melayang 3s infinite;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff7675;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#d63031;
+}
+
+#pesan{
+    margin-top:20px;
+    font-size:18px;
+    opacity:0;
+    transform:scale(0.8);
+    transition:all 0.6s ease;
+}
+
+#pesan.muncul{
+    opacity:1;
+    transform:scale(1);
+}
+
+.heart{
+    position:fixed;
+    top:-10px;
+    animation:jatuh 5s linear infinite;
+}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes lompat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes jatuh{to{transform:translateY(110vh);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1> Selamat Tinggal 
+         Alisaa Dan Anisaa</h1>
+
+    <video width="400" autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+    <br>
+    <button onclick="tampilkanPesan()">
+        Klik untuk Pesan Perpisahan 💌
+    </button>
+
+    <!-- PESAN ANIMASI -->
+    <div id="pesan"></div>
+</div>
+
+<script>
+const teks = [
+"Terima kasih atas semua kenangan indah 💕",
+"Senyummu akan selalu kami ingat ✨",
+"Perpisahan ini bukan akhir 😢",
+"Terimakasih sudah mengajari banyak hal 🥺",
+"Semoga sukses dan bahagia selalu 🤍"
+];
+
+let index = 0;
+
+function tampilkanPesan(){
+    const pesan = document.getElementById("pesan");
+    pesan.classList.remove("muncul");
+    
+    setTimeout(()=>{
+        pesan.innerHTML = teks[index];
+        pesan.classList.add("muncul");
+        index = (index + 1) % teks.length;
+    },300);
+}
+
+// animasi hati
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="✨";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+</script>
+
+</body>
+<body>
+  <audio id="musik" src="musik1.mp3"></audio>
+
+<button onclick="playMusik()">▶ Play Musik</button>
+<button onclick="pauseMusik()">⏸ Pause</button>
+
+<script>
+function playMusik(){
+    document.getElementById("musik").play();
+}
+
+function pauseMusik(){
+    document.getElementById("musik").pause();
+}
+</script>
+</body>
+</html>
